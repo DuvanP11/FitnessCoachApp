@@ -11,8 +11,8 @@ class Config:
     # --- AI Settings (Claude) ---
     CLAUDE_API_KEY: str = os.getenv("CLAUDE_API_KEY", "YOUR_CLAUDE_API_KEY_HERE")
     """API key for accessing the Claude AI service. Loaded from environment variable 'CLAUDE_API_KEY'."""
-    CLAUDE_MODEL_NAME: str = "claude-3-opus-20240229"
-    """The specific Claude AI model to use for generating feedback."""
+    CLAUDE_MODEL_NAME: str = os.getenv("CLAUDE_MODEL_NAME", "claude-3-5-haiku-20241022")
+    """The specific Claude AI model to use for generating feedback. Override with env var CLAUDE_MODEL_NAME."""
     CLAUDE_TEMPERATURE: float = 0.7
     """Controls the randomness of the AI's output. Lower values produce more deterministic responses."""
     CLAUDE_MAX_TOKENS: int = 500

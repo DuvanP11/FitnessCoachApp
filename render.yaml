@@ -1,0 +1,26 @@
+# Render Blueprint for Fitness AI Coach.
+# Lets Render auto-create the service from this file on first import.
+#
+# Docs: https://render.com/docs/blueprint-spec
+#
+# After importing, set the CLAUDE_API_KEY env var in the Render dashboard
+# (Settings → Environment → Add Secret).
+
+services:
+  - type: web
+    name: fitness-coach
+    runtime: python
+    plan: free            # 750 hrs/mes, 512 MB RAM. Cambia a "starter" si necesitas más.
+    region: oregon        # cambia a "ohio" / "frankfurt" / "singapore" según prefieras
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run streamlit_app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true --server.enableCORS=false --server.enableXsrfProtection=false
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: CLAUDE_API_KEY
+        sync: false       # NUNCA guardes la clave aquí — la pones manualmente en el dashboard
+      - key: CLAUDE_MODEL_NAME
+        value: claude-3-5-haiku-20241022
