@@ -40,13 +40,29 @@ st.set_page_config(
 st.title("🏋️ Fitness AI Coach")
 st.caption("Coach personal con visión por computadora y feedback de IA. Activa la cámara y empieza.")
 
-# Free public STUN servers — enough for most home networks. If you sit behind
-# a strict corporate / symmetric NAT, you may need a TURN server (paid).
+# ICE servers. Render free tier does NOT expose UDP publicly through its
+# proxy, so plain STUN is not enough — we need a TURN server that relays
+# media over TCP. We use Open Relay (Metered) free public TURN, falling
+# back to UDP-only STUN if TURN is unreachable.
+#
+# If you switch to a paid host with proper UDP support, you can drop the
+# TURN block and STUN-only will be much faster.
 RTC_CONFIG = RTCConfiguration({
     "iceServers": [
         {"urls": ["stun:stun.l.google.com:19302"]},
         {"urls": ["stun:stun1.l.google.com:19302"]},
-    ]
+        {
+            "urls": [
+                "turn:openrelay.metered.ca:80",
+                "turn:openrelay.metered.ca:443",
+                "turn:openrelay.metered.ca:80?transport=tcp",
+                "turn:openrelay.metered.ca:443?transport=tcp",
+            ],
+            "username": "openrelayproject",
+            "credential": "openrelayproject",
+        },
+    ],
+    "iceTransportPolicy": "all",  # try STUN first, fall back to TURN
 })
 
 
